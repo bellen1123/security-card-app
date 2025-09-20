@@ -1,0 +1,800 @@
+/* セキュリティカード管理アプリ - スタイルシート */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f2f2f7;
+    color: #000;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* ヘッダー */
+.header {
+    background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(0deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(180deg); }
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+.header .subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* タブ */
+.tabs {
+    display: flex;
+    background: #e5e5ea;
+    border-radius: 12px;
+    margin: 20px;
+    padding: 4px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tab {
+    flex: 1;
+    padding: 14px 12px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+    position: relative;
+}
+
+.tab.active {
+    background: white;
+    color: #007AFF;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,122,255,0.2);
+    transform: translateY(-1px);
+}
+
+.tab:hover:not(.active) {
+    background: rgba(255,255,255,0.5);
+}
+
+/* NFC読み取りガイド */
+.nfc-guide {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.nfc-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.nfc-guide h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+}
+
+.nfc-guide p {
+    color: #8e8e93;
+    margin-bottom: 24px;
+    font-size: 16px;
+}
+
+.nfc-status {
+    padding: 12px 24px;
+    background: #f2f2f7;
+    border-radius: 20px;
+    font-weight: 500;
+    color: #007AFF;
+    display: inline-block;
+    min-width: 120px;
+}
+
+.nfc-status.reading {
+    background: #e3f2fd;
+    color: #1976d2;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.nfc-status.success {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.nfc-status.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* NFC結果表示 */
+#nfc-result {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid #007AFF;
+}
+
+#nfc-result h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1d1d1f;
+}
+
+.nfc-data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.nfc-data-item:last-child {
+    border-bottom: none;
+}
+
+.nfc-data-label {
+    font-weight: 500;
+    color: #8e8e93;
+    font-size: 14px;
+}
+
+.nfc-data-value {
+    font-weight: 600;
+    color: #1d1d1f;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-all;
+}
+
+/* NFCデータブロック */
+.nfc-blocks {
+    margin-top: 16px;
+}
+
+.nfc-block {
+    background: white;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.nfc-block-header {
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 4px;
+}
+
+.nfc-block-data {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #8e8e93;
+    word-break: break-all;
+}
+
+/* タブ削除後の調整 */
+.content {
+    padding: 0 20px 100px 20px;
+}
+
+.card-list {
+    display: block;
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    .nfc-guide h3 {
+        color: #fff;
+    }
+    
+    #nfc-result {
+        background: #2c2c2e;
+    }
+    
+    #nfc-result h3 {
+        color: #fff;
+    }
+    
+    .nfc-data-value {
+        color: #fff;
+    }
+    
+    .nfc-block {
+        background: #1c1c1e;
+        border-color: #3a3a3c;
+    }
+    
+    .nfc-block-header {
+        color: #fff;
+    }
+    
+    .nfc-status {
+        background: #3a3a3c;
+    }
+    
+    .nfc-status.reading {
+        background: #1e3a5f;
+    }
+    
+    .nfc-status.success {
+        background: #1b5e20;
+    }
+    
+    .nfc-status.error {
+        background: #b71c1c;
+    }
+}
+
+/* カードアイテム */
+.card-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border: 1px solid #e5e5ea;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #007AFF, #0056b3);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.card-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.card-item:hover::before {
+    transform: scaleY(1);
+}
+
+.card-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1d1d1f;
+}
+
+.card-company {
+    color: #8e8e93;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.card-date {
+    color: #8e8e93;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-type {
+    display: inline-block;
+    background: #007AFF;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* 空の状態 */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 80px;
+    color: #8e8e93;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+}
+
+.empty-description {
+    color: #8e8e93;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.add-button {
+    background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(0,122,255,0.3);
+}
+
+.add-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,122,255,0.4);
+}
+
+.add-button:active {
+    transform: translateY(0);
+}
+
+/* フローティングボタン */
+.floating-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,122,255,0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 100;
+}
+
+.floating-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(0,122,255,0.5);
+}
+
+.floating-button:active {
+    transform: scale(0.95);
+}
+
+/* モーダル */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    width: 90%;
+    max-width: 400px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(50px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d1d1f;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #8e8e93;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-button:hover {
+    background: #f2f2f7;
+    color: #1d1d1f;
+}
+
+/* フォーム */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1d1d1f;
+    font-size: 14px;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e5e5ea;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: #007AFF;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0,122,255,0.1);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007AFF 0%, #0056b3 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,122,255,0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,122,255,0.4);
+}
+
+.btn-secondary {
+    background: #f2f2f7;
+    color: #007AFF;
+    border: 2px solid #e5e5ea;
+}
+
+.btn-secondary:hover {
+    background: #e5e5ea;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff3b30 0%, #d70015 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(255,59,48,0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,59,48,0.4);
+}
+
+/* 詳細表示 */
+.detail-section {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid #007AFF;
+}
+
+.detail-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d1d1f;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 500;
+    color: #8e8e93;
+    font-size: 14px;
+}
+
+.detail-value {
+    font-weight: 600;
+    color: #1d1d1f;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-all;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
+    }
+    
+    .header {
+        padding: 16px;
+    }
+    
+    .header h1 {
+        font-size: 20px;
+    }
+    
+    .tabs {
+        margin: 16px;
+    }
+    
+    .content {
+        padding: 0 16px 100px 16px;
+    }
+    
+    .card-item {
+        padding: 16px;
+    }
+    
+    .floating-button {
+        bottom: 20px;
+        right: 20px;
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+    
+    .modal-content {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #000;
+        color: #fff;
+    }
+    
+    .container {
+        background: #1c1c1e;
+    }
+    
+    .header {
+        background: linear-gradient(135deg, #0a84ff 0%, #0056b3 100%);
+    }
+    
+    .card-item {
+        background: #2c2c2e;
+        border-color: #3a3a3c;
+    }
+    
+    .card-name {
+        color: #fff;
+    }
+    
+    .modal-content {
+        background: #2c2c2e;
+    }
+    
+    .modal-title {
+        color: #fff;
+    }
+    
+    .form-input, .form-textarea {
+        background: #1c1c1e;
+        border-color: #3a3a3c;
+        color: #fff;
+    }
+    
+    .form-label {
+        color: #fff;
+    }
+    
+    .detail-section {
+        background: #2c2c2e;
+    }
+    
+    .detail-section h3 {
+        color: #fff;
+    }
+    
+    .detail-value {
+        color: #fff;
+    }
+    
+    .tabs {
+        background: #3a3a3c;
+    }
+    
+    .tab.active {
+        background: #2c2c2e;
+        color: #0a84ff;
+    }
+}
+
+/* アニメーション */
+@keyframes slideInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.card-item {
+    animation: slideInUp 0.5s ease forwards;
+}
+
+.card-item:nth-child(1) { animation-delay: 0.1s; }
+.card-item:nth-child(2) { animation-delay: 0.2s; }
+.card-item:nth-child(3) { animation-delay: 0.3s; }
+.card-item:nth-child(4) { animation-delay: 0.4s; }
+.card-item:nth-child(5) { animation-delay: 0.5s; }
+
+/* ローディング状態 */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e5e5ea;
+    border-top: 3px solid #007AFF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 成功・エラーメッセージ */
+.message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+    font-weight: 500;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
